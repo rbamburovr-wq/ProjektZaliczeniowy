@@ -1,0 +1,81 @@
+<main>
+  <header>
+    <h1>Kursy walut NBP</h1>
+    <p class="subtitle">
+      Pobierz, zapisz i przeglądaj kursy walut z podziałem na lata, kwartały,
+      miesiące i dni.
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>Pobierz dane z NBP</h2>
+    <div class="form-row">
+      <label>
+        Od
+        <input
+          type="date"
+          [value]="startDate()"
+          (change)="startDate.set($any($event.target).value)"
+        />
+      </label>
+      <label>
+        Do
+        <input
+          type="date"
+          [value]="endDate()"
+          (change)="endDate.set($any($event.target).value)"
+        />
+      </label>
+      <button
+        type="button"
+        class="primary"
+        data-testid="fetch-button"
+        [disabled]="loading()"
+        (click)="fetchFromNbp()"
+      >
+        @if (loading()) {
+          Pobieranie...
+        } @else {
+          Pobierz kursy
+        }
+      </button>
+    </div>
+    @if (message()) {
+      <p class="message success" data-testid="fetch-message">{{ message() }}</p>
+    }
+    @if (error()) {
+      <p class="message error" data-testid="fetch-error">{{ error() }}</p>
+    }
+  </section>
+
+  <section class="card">
+    <h2>Przeglądanie zapisanych kursów</h2>
+    <div class="form-row">
+      <label>
+        Okres
+        <select
+          [value]="period()"
+          (change)="onPeriodChange($any($event.target).value)"
+        >
+          @for (p of periods; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Waluta
+        <select
+          [value]="selectedCode()"
+          (change)="onCodeChange($any($event.target).value)"
+        >
+          <option value="">Wszystkie</option>
+          @for (c of currencies(); track c.code) {
+            <option [value]="c.code">{{ c.code }} – {{ c.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <app-currency-table [rows]="rows()" [period]="period()" />
+  </section>
+</main>

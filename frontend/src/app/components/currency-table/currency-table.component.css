@@ -1,0 +1,29 @@
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.rates-table th,
+.rates-table td {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+.rates-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+.rates-table tbody tr:hover { background: #f3f4f6; }
+.empty {
+  padding: 1.5rem;
+  text-align: center;
+  color: #6b7280;
+  margin: 0;
+}

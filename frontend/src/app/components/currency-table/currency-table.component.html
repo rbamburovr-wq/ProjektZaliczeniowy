@@ -1,0 +1,32 @@
+<div class="table-wrapper">
+  @if (hasRows()) {
+    <table class="rates-table">
+      <thead>
+        <tr>
+          <th>Okres ({{ period() }})</th>
+          <th>Kod</th>
+          <th>Waluta</th>
+          <th>Średni kurs</th>
+          <th>Min</th>
+          <th>Max</th>
+          <th>Liczba notowań</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.code + '-' + row.period) {
+          <tr>
+            <td>{{ row.period }}</td>
+            <td><strong>{{ row.code }}</strong></td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.average_rate | number:'1.4-4' }}</td>
+            <td>{{ row.min_rate | number:'1.4-4' }}</td>
+            <td>{{ row.max_rate | number:'1.4-4' }}</td>
+            <td>{{ row.samples }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty">Brak danych. Pobierz najpierw kursy walut z NBP.</p>
+  }
+</div>

@@ -1,0 +1,14 @@
+Django==5.1.4
+djangorestframework==3.15.2
+django-cors-headers==4.6.0
+psycopg2-binary==2.9.10
+requests==2.32.3
+gunicorn==23.0.0
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-bdd==8.1.0
+pytest-cov==6.0.0
+responses==0.25.3
