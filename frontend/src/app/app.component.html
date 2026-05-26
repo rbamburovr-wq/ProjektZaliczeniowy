@@ -53,24 +53,20 @@
     <div class="form-row">
       <label>
         Okres
-        <select
-          [value]="period()"
-          (change)="onPeriodChange($any($event.target).value)"
-        >
+        <select (change)="onPeriodChange($any($event.target).value)">
           @for (p of periods; track p) {
-            <option [value]="p">{{ p }}</option>
+            <option [value]="p" [selected]="p === period()">{{ p }}</option>
           }
         </select>
       </label>
       <label>
         Waluta
-        <select
-          [value]="selectedCode()"
-          (change)="onCodeChange($any($event.target).value)"
-        >
-          <option value="">Wszystkie</option>
+        <select (change)="onCodeChange($any($event.target).value)">
+          <option value="" [selected]="selectedCode() === ''">Wszystkie</option>
           @for (c of currencies(); track c.code) {
-            <option [value]="c.code">{{ c.code }} – {{ c.name }}</option>
+            <option [value]="c.code" [selected]="c.code === selectedCode()">
+              {{ c.code }} – {{ c.name }}
+            </option>
           }
         </select>
       </label>
